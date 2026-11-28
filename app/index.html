@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthside Budget - A calm plan for household money</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top">Hearthside Budget</a>
+    <nav class="main-nav" aria-label="Sections">
+      <a href="#planner">Planner</a>
+      <a href="#overview">Overview</a>
+      <a href="#goals">Goals</a>
+      <a href="#transactions">Transactions</a>
+      <a href="#guide">Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <h1>Give every dollar a calm, clear job.</h1>
+    <p class="lede">Plan the month in minutes. Set your take home pay, split it across the bills and the good stuff, check the 50/30/20 balance, and watch your savings goals get closer. Everything stays in this page, in memory only.</p>
+    <div class="summary-cards" id="summaryCards"></div>
+  </section>
+
+  <section id="planner" class="panel">
+    <div class="panel-head">
+      <h2>Monthly planner</h2>
+      <div class="income-box">
+        <label for="incomeInput">Monthly take home income</label>
+        <div class="money-input"><span>$</span><input id="incomeInput" type="number" min="0" step="10" inputmode="decimal"></div>
+      </div>
+    </div>
+    <p class="hint">Edit any amount. Totals, shares and the guideline check update as you type. Use the quick buttons to nudge a line up or down.</p>
+    <div id="categoryList" class="category-list"></div>
+    <div class="planner-actions">
+      <button type="button" id="balanceBtn">Balance to income</button>
+      <button type="button" id="resetBtn" class="ghost">Reset sample plan</button>
+      <p id="plannerStatus" class="status" role="status"></p>
+    </div>
+  </section>
+
+  <section id="overview" class="panel">
+    <h2>Overview</h2>
+    <div class="overview-grid">
+      <figure class="chart-box">
+        <div id="donutChart"></div>
+        <figcaption>Where the plan goes, by category share</figcaption>
+      </figure>
+      <div class="chart-box">
+        <h3>The 50/30/20 check</h3>
+        <p class="hint">A common guide: about 50% needs, 30% wants, 20% savings and debt payoff beyond minimums.</p>
+        <div id="ruleBars"></div>
+        <p id="ruleNote" class="rule-note"></p>
+      </div>
+      <div class="chart-box">
+        <h3>Income vs planned spending</h3>
+        <div id="incomeBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="goals" class="panel">
+    <h2>Savings goals</h2>
+    <p class="hint">Change a target or a monthly contribution and the months to reach it update at once. A goal with no contribution shows what a steady amount would do.</p>
+    <div id="goalList" class="goal-list"></div>
+    <form id="goalForm" class="add-form">
+      <label>New goal name <input id="goalName" type="text" required maxlength="40" placeholder="Car repair fund"></label>
+      <label>Target $ <input id="goalTarget" type="number" min="1" step="10" required placeholder="2000"></label>
+      <label>Saved so far $ <input id="goalSaved" type="number" min="0" step="10" value="0"></label>
+      <label>Per month $ <input id="goalMonthly" type="number" min="0" step="5" value="100"></label>
+      <button type="submit">Add goal</button>
+    </form>
+  </section>
+
+  <section id="transactions" class="panel">
+    <h2>A sample month of spending</h2>
+    <p class="hint">Recent household spending for November. Edit an amount, remove a line, or add your own. The spent total feeds the overview note below.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>What</th><th>Category</th><th>Amount</th><th></th></tr></thead>
+        <tbody id="txBody"></tbody>
+      </table>
+    </div>
+    <p id="txSummary" class="status"></p>
+    <form id="txForm" class="add-form">
+      <label>What <input id="txLabel" type="text" required maxlength="40" placeholder="Groceries at market"></label>
+      <label>Category
+        <select id="txCategory"></select>
+      </label>
+      <label>Amount $ <input id="txAmount" type="number" min="0" step="0.01" required placeholder="42.50"></label>
+      <button type="submit">Add transaction</button>
+    </form>
+    <div class="planner-actions">
+      <button type="button" id="clearTxBtn" class="ghost">Clear all transactions</button>
+      <button type="button" id="restoreTxBtn" class="ghost">Restore sample month</button>
+    </div>
+  </section>
+
+  <section id="guide" class="panel guide">
+    <h2>A short guide to a steadier month</h2>
+    <div class="guide-grid">
+      <article><h3>1. Start with real take home pay</h3><p>Use what actually lands in the bank after tax and payroll deductions, not the salary figure. A plan built on money you never see will run short every month.</p></article>
+      <article><h3>2. Cover needs first</h3><p>Housing, groceries, utilities, transport and insurance keep the household running. If needs pass 60% of income, the kindest fix is usually a big line, like housing or a car payment, not skipping coffee.</p></article>
+      <article><h3>3. Keep wants honest</h3><p>Meals out, streaming and trips are part of a good life. Give them a real number you can keep, rather than zero on paper and a surprise on the card statement.</p></article>
+      <article><h3>4. Pay future you</h3><p>Even $50 a month builds the habit. Aim toward 20% for savings and extra debt payoff over time, and raise it a little whenever income rises.</p></article>
+      <article><h3>5. Check in weekly</h3><p>Five minutes once a week beats an hour of worry at month end. Compare the transactions list with the plan, move money between lines, and adjust next month.</p></article>
+      <article><h3>6. Build a starter cushion</h3><p>A first goal of $1,000 handles most surprises. After that, grow it toward one month of needs, then three, while you clear high interest debt.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p>Hearthside Budget. A private, in page planner: no accounts, no uploads, nothing leaves your browser tab.</p></div>
+</footer>
+</body>
+</html>
